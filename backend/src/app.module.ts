@@ -3,6 +3,10 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { join } from 'node:path';
+import { GraphQLModule } from '@nestjs/graphql';
+import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
+import { StudentsModule } from './students/students.module.js';
 
 @Module({
   imports: [
@@ -23,7 +27,18 @@ import { AppService } from './app.service.js';
         synchronize: false,
       }),
     }),
+
+    // 3) เปิดใช้ GraphQL
+    GraphQLModule.forRoot<ApolloDriverConfig>({
+      driver: ApolloDriver,
+      autoSchemaFile: join(process.cwd(), 'src/schema.gql'),
+      sortSchema: true,
+      graphiql: true,
+    }),
+
+    StudentsModule,
   ],
+
   controllers: [AppController],
   providers: [AppService],
 })

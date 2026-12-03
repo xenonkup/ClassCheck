@@ -1,15 +1,26 @@
 import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 import { CreateStudentInput } from './dto/create-student.input.js';
 import { UpdateStudentInput } from './dto/update-student.input.js';
+import { Student } from './entities/student.entity.js';
 
 @Injectable()
 export class StudentsService {
+  constructor(
+    @InjectRepository(Student)
+    private readonly studentRepo: Repository<Student>,
+  ) {}
+
   create(createStudentInput: CreateStudentInput) {
     return 'This action adds a new student';
   }
 
   findAll() {
-    return `This action returns all students`;
+    return this.studentRepo.find({
+      relations: { prefix: true, gender: true, gradeLevel: true },
+      order: { id: 'ASC' },
+    });
   }
 
   findOne(id: number) {

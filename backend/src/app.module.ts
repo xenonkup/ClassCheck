@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { StudentsModule } from './students/students.module.js';
+import { MasterModule } from './master/master.module.js';
 
 @Module({
   imports: [
@@ -37,6 +38,8 @@ import { StudentsModule } from './students/students.module.js';
     }),
 
     StudentsModule,
+
+    MasterModule,
   ],
 
   controllers: [AppController],

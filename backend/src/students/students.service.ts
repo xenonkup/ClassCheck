@@ -8,6 +8,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import {
   FindOptionsRelations,
   FindOptionsWhere,
+  IsNull,
   Like,
   Not,
   Repository,
@@ -18,6 +19,7 @@ import { StudentFilterInput } from './dto/student-filter.input.js';
 import { Student } from './entities/student.entity.js';
 import { escapeLike } from '../common/escape-like.js';
 import { MasterService } from '../master/master.service.js';
+import { ClassroomStudent } from '../classrooms/entities/classroom-student.entity.js';
 
 // ข้อมูลที่เชื่อมกัน ใช้ซ้ำทุกที่ที่ดึงนักเรียน
 const STUDENT_RELATIONS: FindOptionsRelations<Student> = {
@@ -76,6 +78,23 @@ export class StudentsService {
     return student;
   }
 
+  /** นักเรียนที่ยังอยู่ในห้องนี้ (ไม่รวมคนที่ถูกนำออกหรือถูกลบไปแล้ว) */
+  findByClassroom(classroomId: number) {
+    return this.studentRepo
+      .createQueryBuilder('student')
+      .innerJoin(
+        ClassroomStudent,
+        'member',
+        'member.studentId = student.id AND member.classroomId = :classroomId AND member.deletedAt IS NULL',
+        { classroomId },
+      )
+      .leftJoinAndSelect('student.prefix', 'prefix')
+      .leftJoinAndSelect('student.gender', 'gender')
+      .leftJoinAndSelect('student.gradeLevel', 'gradeLevel')
+      .orderBy('student.studentCode', 'ASC')
+      .getMany();
+  }
+
   // ---------- เพิ่ม ----------
 
   async create(input: CreateStudentInput) {
@@ -117,9 +136,19 @@ export class StudentsService {
 
   // ---------- ลบ (Soft Delete) ----------
 
+  /** ลบนักเรียน และนำออกจากห้องที่ยังอยู่ ใน transaction เดียว */
   async remove(id: number) {
     const student = await this.findOne(id);
-    await this.studentRepo.softDelete(id);
+
+    await this.studentRepo.manager.transaction(async (manager) => {
+      // deletedAt: IsNull() = ไม่ไปทับเวลาของประวัติห้องเก่าที่ถูกนำออกไปแล้ว
+      await manager.softDelete(ClassroomStudent, {
+        studentId: id,
+        deletedAt: IsNull(),
+      });
+      await manager.softDelete(Student, id);
+    });
+
     return student;
   }
 

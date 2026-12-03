@@ -8,6 +8,8 @@ import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { StudentsModule } from './students/students.module.js';
 import { MasterModule } from './master/master.module.js';
+import { TeachersModule } from './teachers/teachers.module.js';
+import { ClassroomsModule } from './classrooms/classrooms.module.js';
 
 @Module({
   imports: [
@@ -26,6 +28,13 @@ import { MasterModule } from './master/master.module.js';
         database: config.get<string>('DB_NAME'),
         autoLoadEntities: true,
         synchronize: false,
+
+        extra: {
+          enableKeepAlive: true,
+          keepAliveInitialDelay: 10_000,
+          idleTimeout: 20_000,
+          maxIdle: 2,
+        },
       }),
     }),
 
@@ -38,8 +47,9 @@ import { MasterModule } from './master/master.module.js';
     }),
 
     StudentsModule,
-
     MasterModule,
+    TeachersModule,
+    ClassroomsModule,
   ],
 
   controllers: [AppController],

@@ -2,6 +2,55 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
+type Classroom {
+  """ปีการศึกษา (พ.ศ.)"""
+  academicYear: Int!
+  createdAt: DateTime!
+  gradeLevel: GradeLevel!
+  gradeLevelId: Int!
+  homeroomTeacher: Teacher
+  homeroomTeacherId: Int
+  id: Int!
+  roomName: String!
+
+  """เลขห้อง เช่น 111 = ป.1/1, 243 = ม.4/3"""
+  roomNo: String!
+  students: [Student!]!
+  updatedAt: DateTime!
+}
+
+input ClassroomFilterInput {
+  academicYear: Int
+  gradeLevelId: Int
+
+  """ชื่อห้อง (มีคำนี้)"""
+  roomName: String
+
+  """เลขห้อง (ขึ้นต้นด้วย)"""
+  roomNo: String
+
+  """ชื่อ นามสกุล หรือชื่อเต็มของครูประจำชั้น"""
+  teacherName: String
+}
+
+input ClassroomStudentInput {
+  classroomId: Int!
+  studentId: Int!
+}
+
+input CreateClassroomInput {
+  """ปีการศึกษา (พ.ศ.) เช่น 2569"""
+  academicYear: Int!
+  gradeLevelId: Int!
+
+  """ครูประจำชั้น (ไม่ใส่ = ยังไม่กำหนด)"""
+  homeroomTeacherId: Int
+  roomName: String!
+
+  """เลขห้อง เช่น 111 = ป.1/1, 243 = ม.4/3"""
+  roomNo: String!
+}
+
 input CreateStudentInput {
   """วันเกิด ค.ศ. รูปแบบ YYYY-MM-DD"""
   birthDate: String!
@@ -37,8 +86,13 @@ type GradeLevel {
 }
 
 type Mutation {
+  addStudentToClassroom(input: ClassroomStudentInput!): Classroom!
+  createClassroom(input: CreateClassroomInput!): Classroom!
   createStudent(createStudentInput: CreateStudentInput!): Student!
+  removeClassroom(id: Int!): Classroom!
   removeStudent(id: Int!): Student!
+  removeStudentFromClassroom(input: ClassroomStudentInput!): Classroom!
+  updateClassroom(input: UpdateClassroomInput!): Classroom!
   updateStudent(updateStudentInput: UpdateStudentInput!): Student!
 }
 
@@ -52,11 +106,14 @@ type Prefix {
 }
 
 type Query {
+  classroom(id: Int!): Classroom!
+  classrooms(filter: ClassroomFilterInput): [Classroom!]!
   genders: [Gender!]!
   gradeLevels: [GradeLevel!]!
   prefixes: [Prefix!]!
   student(id: Int!): Student!
   students(filter: StudentFilterInput): [Student!]!
+  teachers: [Teacher!]!
 }
 
 type Student {
@@ -79,6 +136,32 @@ input StudentFilterInput {
   gradeLevelId: Int
   name: String
   studentCode: String
+}
+
+type Teacher {
+  firstName: String!
+  id: Int!
+  lastName: String!
+  prefix: Prefix!
+  prefixId: Int!
+  teacherCode: String!
+}
+
+"""
+ส่งเฉพาะช่องที่จะแก้ ช่องที่ไม่ส่งจะคงค่าเดิม (homeroomTeacherId: null = เอาครูประจำชั้นออก)
+"""
+input UpdateClassroomInput {
+  """ปีการศึกษา (พ.ศ.) เช่น 2569"""
+  academicYear: Int
+  gradeLevelId: Int
+
+  """ครูประจำชั้น (ไม่ใส่ = ยังไม่กำหนด)"""
+  homeroomTeacherId: Int
+  id: Int!
+  roomName: String
+
+  """เลขห้อง เช่น 111 = ป.1/1, 243 = ม.4/3"""
+  roomNo: String
 }
 
 input UpdateStudentInput {

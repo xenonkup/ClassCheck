@@ -8,5 +8,6 @@ import { MasterModule } from '../master/master.module.js';
 @Module({
   imports: [TypeOrmModule.forFeature([Student]), MasterModule],
   providers: [StudentsResolver, StudentsService],
+  exports: [StudentsService],
 })
 export class StudentsModule {}

@@ -45,4 +45,8 @@ export class MasterService {
   gradeLevelExists(id: number) {
     return this.gradeLevelRepo.existsBy({ id });
   }
+
+  findGradeLevelById(id: number) {
+    return this.gradeLevelRepo.findOneBy({ id });
+  }
 }

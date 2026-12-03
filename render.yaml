@@ -1,0 +1,27 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Web service เดียว: build หน้าเว็บ (frontend/dist) แล้วให้ NestJS เสิร์ฟทั้งหน้าเว็บและ /graphql
+services:
+  - type: web
+    name: classcheck
+    runtime: node
+    plan: free
+    buildCommand: >-
+      cd frontend && npm ci --include=dev && npm run build &&
+      cd ../backend && npm ci --include=dev && npm run build
+    startCommand: cd backend && npm run start:prod
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 24.16.0
+      - key: DB_PORT
+        value: "3306"
+      # ค่าเหล่านี้ไม่อยู่ใน Git: Render จะให้กรอกตอนสร้าง service
+      - key: DB_HOST
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASS
+        sync: false
+      - key: DB_NAME
+        sync: false

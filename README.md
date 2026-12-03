@@ -108,6 +108,18 @@ cd ../frontend
 npm run build      # ได้ไฟล์ static ใน frontend/dist
 ```
 
+ถ้ามีโฟลเดอร์ `frontend/dist` อยู่ backend จะเสิร์ฟหน้าเว็บให้ด้วย (ใช้ `@nestjs/serve-static`) จึงรันแค่ backend ตัวเดียวแล้วเปิด http://localhost:3000 ได้ทั้งหน้าเว็บและ `/graphql`
+
+## Deploy (Render)
+
+Deploy เป็น Web Service เดียวบน [Render](https://render.com) ตามไฟล์ [render.yaml](render.yaml)
+
+1. Render → **New → Blueprint** → เลือก repository นี้
+2. กรอก `DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME` (ไม่ได้เก็บไว้ใน Git)
+3. Render จะ build frontend → build backend → รัน `npm run start:prod` และ deploy ใหม่อัตโนมัติทุกครั้งที่ push ขึ้น `main`
+
+> แพ็กเกจฟรีของ Render จะหยุดทำงานเมื่อไม่มีคนใช้ประมาณ 15 นาที การเปิดครั้งแรกหลังจากนั้นอาจต้องรอราว 1 นาที
+
 ## GraphQL API
 
 Endpoint เดียว: `POST /graphql` (schema เต็มอยู่ที่ [backend/src/schema.gql](backend/src/schema.gql))

@@ -33,4 +33,16 @@ export class MasterService {
   findGradeLevels() {
     return this.gradeLevelRepo.find({ order: { sortOrder: 'ASC' } });
   }
+
+  findPrefixById(id: number) {
+    return this.prefixRepo.findOneBy({ id });
+  }
+
+  genderExists(id: number) {
+    return this.genderRepo.existsBy({ id });
+  }
+
+  gradeLevelExists(id: number) {
+    return this.gradeLevelRepo.existsBy({ id });
+  }
 }

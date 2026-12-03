@@ -9,5 +9,6 @@ import { GradeLevel } from './entities/grade-level.entity.js';
 @Module({
   imports: [TypeOrmModule.forFeature([Gender, Prefix, GradeLevel])],
   providers: [MasterResolver, MasterService],
+  exports: [MasterService],
 })
 export class MasterModule {}

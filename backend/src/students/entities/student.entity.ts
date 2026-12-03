@@ -13,7 +13,6 @@ import { Prefix } from '../../master/entities/prefix.entity.js';
 import { Gender } from '../../master/entities/gender.entity.js';
 import { GradeLevel } from '../../master/entities/grade-level.entity.js';
 
-
 @ObjectType()
 // ผูก class นี้กับตารางชื่อ students
 @Entity('students')
@@ -64,7 +63,7 @@ export class Student {
   @DeleteDateColumn({ name: 'deleted_at', type: 'datetime', nullable: true })
   deletedAt: Date | null;
 
-    @Field(() => Prefix)
+  @Field(() => Prefix)
   @ManyToOne(() => Prefix)
   @JoinColumn({ name: 'prefix_id' })
   prefix: Prefix;

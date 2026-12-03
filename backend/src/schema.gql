@@ -3,8 +3,14 @@
 # ------------------------------------------------------
 
 input CreateStudentInput {
-  """Example field (placeholder)"""
-  exampleField: Int!
+  """วันเกิด ค.ศ. รูปแบบ YYYY-MM-DD"""
+  birthDate: String!
+  firstName: String!
+  genderId: Int!
+  gradeLevelId: Int!
+  lastName: String!
+  prefixId: Int!
+  studentCode: String!
 }
 
 """
@@ -50,7 +56,7 @@ type Query {
   gradeLevels: [GradeLevel!]!
   prefixes: [Prefix!]!
   student(id: Int!): Student!
-  students: [Student!]!
+  students(filter: StudentFilterInput): [Student!]!
 }
 
 type Student {
@@ -69,8 +75,20 @@ type Student {
   updatedAt: DateTime!
 }
 
+input StudentFilterInput {
+  gradeLevelId: Int
+  name: String
+  studentCode: String
+}
+
 input UpdateStudentInput {
-  """Example field (placeholder)"""
-  exampleField: Int
+  """วันเกิด ค.ศ. รูปแบบ YYYY-MM-DD"""
+  birthDate: String
+  firstName: String
+  genderId: Int
+  gradeLevelId: Int
   id: Int!
+  lastName: String
+  prefixId: Int
+  studentCode: String
 }

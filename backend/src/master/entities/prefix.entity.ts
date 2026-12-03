@@ -17,7 +17,12 @@ export class Prefix {
   shortName: string;
 
   @Field(() => Int, { nullable: true })
-  @Column({ name: 'gender_id', type: 'tinyint', unsigned: true, nullable: true })
+  @Column({
+    name: 'gender_id',
+    type: 'tinyint',
+    unsigned: true,
+    nullable: true,
+  })
   genderId: number | null;
 
   @Field(() => Int)

@@ -6,3 +6,6 @@ dist/
 
 # รหัสผ่านและค่าลับ ห้ามขึ้น Git
 .env
+
+# ไฟล์แคชของ TypeScript (สร้างใหม่ได้)
+*.tsbuildinfo
